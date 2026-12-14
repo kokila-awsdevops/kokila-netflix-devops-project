@@ -1,0 +1,16 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
