@@ -36,18 +36,14 @@ pipeline {
 }
 
         stage('Deploy to Kubernetes') {
-            steps {
-                sh '''
-                    kubectl apply -f k8s/deployment.yaml
+    steps {
+        sh '''
+            kubectl set image deployment/streamflix streamflix=streamflix:${BUILD_NUMBER}
+            kubectl rollout status deployment/streamflix --timeout=180s
+        '''
+    }
+}
 
-                    kubectl set image deployment/streamflix \
-                    streamflix=${IMAGE_NAME}:${BUILD_NUMBER}
-
-                    kubectl rollout status deployment/streamflix \
-                    --timeout=180s
-                '''
-            }
-        }
 
         stage('Verify Deployment') {
             steps {
