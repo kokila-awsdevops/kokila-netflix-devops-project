@@ -23,13 +23,18 @@ pipeline {
             }
         }
 
-        stage('Load Image into Minikube') {
-            steps {
-                sh '''
-                    minikube image load ${IMAGE_NAME}:${BUILD_NUMBER}
-                '''
-            }
-        }
+         
+stage('Load Image into Minikube') {
+    steps {
+        sh '''
+            docker save streamflix:${BUILD_NUMBER} -o /tmp/streamflix-${BUILD_NUMBER}.tar
+            chmod 644 /tmp/streamflix-${BUILD_NUMBER}.tar
+            minikube image load /tmp/streamflix-${BUILD_NUMBER}.tar
+            minikube image ls | grep streamflix
+        '''
+    }
+}
+
 
         stage('Deploy to Kubernetes') {
             steps {
