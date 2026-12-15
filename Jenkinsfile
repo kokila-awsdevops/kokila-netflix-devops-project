@@ -24,17 +24,16 @@ pipeline {
         }
 
          
-stage('Load Image into Minikube') {
+       stage('Load Image into Minikube') {
     steps {
         sh '''
             docker save streamflix:${BUILD_NUMBER} -o /tmp/streamflix-${BUILD_NUMBER}.tar
             chmod 644 /tmp/streamflix-${BUILD_NUMBER}.tar
-            minikube image load /tmp/streamflix-${BUILD_NUMBER}.tar
-            minikube image ls | grep streamflix
+            minikube image load /tmp/streamflix-${BUILD_NUMBER}.tar --alsologtostderr -v=7
+            minikube image ls
         '''
     }
 }
-
 
         stage('Deploy to Kubernetes') {
             steps {
